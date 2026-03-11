@@ -1,0 +1,16 @@
+[Unit]
+Description=Plant AI - Claude Tomato Guardian
+After=network.target
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi/plant-ai
+ExecStart=/home/pi/plant-ai/venv/bin/python main.py
+Restart=always
+RestartSec=30
+StandardOutput=append:/home/pi/plant-ai/logs/plant-ai.log
+StandardError=append:/home/pi/plant-ai/logs/plant-ai.log
+
+[Install]
+WantedBy=multi-user.target
